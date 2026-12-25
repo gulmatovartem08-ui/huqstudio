@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Huq Studio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --dark: #141414;
+    --gray: #8a8a8a;
+    --white: #ffffff;
+    --border: #262626;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  /* ===== ПЛАВНОЕ ПОЯВЛЕНИЕ ===== */
+  .fade {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp .7s ease forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .d1 { animation-delay: .1s; }
+  .d2 { animation-delay: .2s; }
+  .d3 { animation-delay: .3s; }
+  .d4 { animation-delay: .4s; }
+
+  /* ===== HEADER ===== */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,10,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: opacity .3s;
+  }
+  .logo:hover { opacity: .7; }
+
+  .nav-links {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: .88rem;
+    transition: color .3s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* ===== HERO ===== */
+  .hero {
+    text-align: center;
+    padding: 56px 20px 48px;
+    border-bottom: 1px solid var(--border);
+    background: radial-gradient(circle at 50% 0%, rgba(255,255,255,.06), transparent 65%);
+  }
+
+  .hero h1 {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+  .hero h1 span {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--white);
+  }
+
+  .hero p {
+    max-width: 480px;
+    margin: 0 auto 26px;
+    color: var(--gray);
+    font-size: .92rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 26px;
+    background: var(--white);
+    color: var(--black);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .88rem;
+    border-radius: 40px;
+    border: 1px solid var(--white);
+    transition: all .3s ease;
+  }
+  .btn:hover {
+    background: transparent;
+    color: var(--white);
+  }
+
+  /* ===== SECTION ===== */
+  section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 48px 20px;
+  }
+
+  .section-head {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .section-head h2 {
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    font-weight: 700;
+  }
+
+  /* ===== GRID ===== */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform .35s ease, border-color .35s ease;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    border-color: var(--white);
+  }
+
+  .card-img {
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1c1c1c, #0e0e0e);
+    border-bottom: 1px solid var(--border);
+    transition: background .35s;
+  }
+  .card:hover .card-img {
+    background: linear-gradient(135deg, #2a2a2a, #151515);
+  }
+  .card-img i {
+    font-size: 1.8rem;
+    transition: transform .35s ease;
+  }
+  .card:hover .card-img i {
+    transform: scale(1.15);
+  }
+
+  .card-body {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .card-title {
+    font-size: .98rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .card-desc {
+    color: var(--gray);
+    font-size: .78rem;
+    margin-bottom: 14px;
+    flex: 1;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .price {
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  .price small {
+    display: block;
+    font-size: .65rem;
+    font-weight: 400;
+    color: var(--gray);
+  }
+
+  .buy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    background: var(--white);
+    color: var(--black);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: .75rem;
+    border-radius: 30px;
+    transition: all .3s ease;
+    white-space: nowrap;
+  }
+  .buy-btn:hover {
+    background: transparent;
+    color: var(--white);
+    outline: 1px solid var(--white);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    border-top: 1px solid var(--border);
+    background: var(--dark);
+    padding: 40px 20px 22px;
+  }
+
+  .footer-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+
+  .footer-brand p {
+    color: var(--gray);
+    font-size: .8rem;
+    max-width: 280px;
+    margin-top: 8px;
+  }
+
+  .footer-col h4 {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--gray);
+    margin-bottom: 10px;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .footer-col a {
+    color: #eee;
+    text-decoration: none;
+    font-size: .82rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color .3s;
+  }
+  .footer-col a:hover { color: var(--gray); }
+
+  .socials {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .socials a {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--white);
+    font-size: .9rem;
+    transition: all .3s ease;
+  }
+  .socials a:hover {
+    background: var(--white);
+    color: var(--black);
+    border-color: var(--white);
+    transform: translateY(-3px);
+  }
+
+  .footer-bottom {
+    max-width: 1000px;
+    margin: 26px auto 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: .72rem;
+    color: var(--gray);
+  }
+
+  /* ===== АДАПТИВ ===== */
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero { padding: 40px 20px 34px; }
+    section { padding: 36px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="nav">
+    <a href="#" class="logo"><i class="fa-solid fa-cube"></i> Huq Studio</a>
+    <ul class="nav-links">
+      <li><a href="#products">Продукты</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero fade">
+  <h1>Huq <span>Studio</span></h1>
+  <p>Цифровые продукты для бизнеса: сайты, боты, дизайн.</p>
+  <a href="#products" class="btn"><i class="fa-solid fa-bag-shopping"></i> Смотреть продукты</a>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-head fade">
+    <h2>Продукты</h2>
+  </div>
+
+  <div class="grid">
+
+    <div class="card fade d1">
+      <div class="card-img"><i class="fa-solid fa-laptop-code"></i></div>
+      <div class="card-body">
+        <h3 class="card-title">Бот - ТГ</h3>
+        <p class="card-desc">Телеграм бот, функционал (рассылка, тапалка, админ панель[СЕРВЕР 24/7].</p>
+        <div class="card-footer">
+          <div class="price">1 500 ₽</div>
+          <a href="https://t.me/@pixel_origin" target="_blank" class="buy-btn"><i class="fa-solid fa-cart-shopping"></i> Купить</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card fade d2">
+      <div class="card-img"><i class="fa-solid fa-mobile-screen-button"></i></div>
+      <div class="card-body">
+        <h3 class="card-title">Telegram-бот</h3>
+        <p class="card-desc">Автоматизация заказов и рассылок в Telegram.</p>
+        <div class="card-footer">
+          <div class="price">7 490 ₽</div>
+          <a href="https://t.me/huqstudio" target="_blank" class="buy-btn"><i class="fa-solid fa-cart-shopping"></i> Купить</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card fade d3">
+      <div class="card-img"><i class="fa-solid fa-pen-nib"></i></div>
+      <div class="card-body">
+        <h3 class="card-title">UI/UX дизайн</h3>
+        <p class="card-desc">Прототип и дизайн-система в Figma.</p>
+        <div class="card-footer">
+          <div class="price">3 490 ₽</div>
+          <a href="https://t.me/@pixel_origin" target="_blank" class="buy-btn"><i class="fa-solid fa-cart-shopping"></i> Купить</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card fade d1">
+      <div class="card-img"><i class="fa-solid fa-chart-line"></i></div>
+      <div class="card-body">
+        <h3 class="card-title">Хостинг - Сайт</h3>
+        <p class="card-desc">Готовый код, красно черный стиль.</p>
+        <div class="card-footer">
+          <div class="price">1 990 ₽</div>
+          <a href="https://t.me/@pixel_origin" target="_blank" class="buy-btn"><i class="fa-solid fa-cart-shopping"></i> Купить</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card fade d2">
+      <div class="card-img"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      <div class="card-body">
+        <h3 class="card-title">500 Stars</h3>
+        <p class="card-desc">500 телеграм звёзд.</p>
+        <div class="card-footer">
+          <div class="price">500 ₽</div>
+          <a href="https://t.me/@pixel_origin" target="_blank" class="buy-btn"><i class="fa-solid fa-cart-shopping"></i> Купить</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card fade d3">
+      <div class="card-img"><i class="fa-solid fa-gears"></i></div>
+      <div class="card-body">
+        <h3 class="card-title">Бот -Вк</h3>
+        <p class="card-desc">Бот вк, с вашими желаниями [Сервер 24/7].</p>
+        <div class="card-footer">
+          <div class="price">450 ₽</div>
+          <a href="https://t.me/@pixel_origin" target="_blank" class="buy-btn"><i class="fa-solid fa-cart-shopping"></i> Купить</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contacts">
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <a href="#" class="logo"><i class="fa-solid fa-cube"></i> Huq Studio</a>
+      <p>Цифровая студия: сайты, боты и дизайн для бизнеса.</p>
+      <div class="socials">
+        <a href="1" target="_blank" title="ВКонтакте"><i class="fa-brands fa-vk"></i></a>
+        <a href="1" target="_blank" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <ul>
+        <li><a href="#products"><i class="fa-solid fa-angle-right"></i> Продукты</a></li>
+        <li><a href="#contacts"><i class="fa-solid fa-angle-right"></i> Контакты</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Сообщество</h4>
+      <ul>
+        <li><a href="https://vk.com/huqstudio" target="_blank"><i class="fa-brands fa-vk"></i> ВКонтакте</a></li>
+        <li><a href="https://t.me/huqstudio" target="_blank"><i class="fa-brands fa-telegram"></i> Telegram-канал</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Huq Studio</span>
+    <span>Локализация GitHub.io <i class="fa-solid fa-heart"></i> by misterlinke</span>
+  </div>
+</footer>
+
+</body>
+</html>
